@@ -1,8 +1,4 @@
-# 📶 WiFi Guard — নিজের হোম নেটওয়ার্কের পাহারাদার
-
-> **WiFi Guard** — নিজের WiFi নেটওয়ার্কে কে কে কানেক্টেড আছে তা দেখা,
-> অচেনা ডিভাইস ধরিয়ে দেওয়া, স্পিড মাপা আর ট্রাফিকের ধারণা পাওয়ার
-> একটি ছোট পাইথন প্রজেক্ট।
+# 📶 WiFi Guard — Guard Your Own Home Network
 
 > **WiFi Guard** is a small Python project to see who is connected to
 > your own home WiFi, flag unknown devices, test your internet speed,
@@ -14,158 +10,157 @@
 
 ---
 
-## 🚀 দ্রুত শুরু | Quick Start
+## 🚀 Quick Start
 
-**সবচেয়ে সহজ উপায়** — কিছু ইনস্টল করা লাগবে না, শুধু চালাও:
+**The easiest way** — nothing to install by hand, just run it:
 
-| সিস্টেম | যা করবে |
+| System | What to do |
 |---|---|
-| 🪟 Windows | `run.bat`-এ ডাবল-ক্লিক করো |
-| 🐧 Linux / 🍎 Mac | `run.sh`-এ ডাবল-ক্লিক করো (বা টার্মিনালে `./run.sh`) |
+| 🪟 Windows | Double-click `run.bat` |
+| 🐧 Linux / 🍎 Mac | Double-click `run.sh` (or run `./run.sh` in a terminal) |
 
-প্রথমবার চালালে প্রয়োজনীয় লাইব্রেরি নিজে থেকে ইনস্টল হয়ে যাবে, তারপর
-ডেস্কটপ অ্যাপটি খুলবে।
+On the first run, the required libraries install themselves, then the
+desktop app opens.
 
-আর হাতে করে চালাতে চাইলে:
+Or run it manually:
 
 ```bash
 pip install -r requirements.txt
-python3 app.py          # ডেস্কটপ অ্যাপ (মূল প্রোডাক্ট)
+python3 app.py          # Desktop app (the main product)
 ```
 
 ---
 
-## ✨ ফিচার | Features
+## ✨ Features
 
-### ১. 📡 Devices — কে কে নেটওয়ার্কে আছে
-- এক ক্লিকে নেটওয়ার্ক স্ক্যান (ARP স্ক্যান; scapy থাকলে দ্রুত, না থাকলে ping sweep + ARP টেবিল)।
-- প্রতিটি ডিভাইসের **IP, MAC, ভেন্ডর (কোম্পানি), হোস্টনেম, প্রথম দেখা, কতক্ষণ ধরে আছে**।
-- 🟢 **সবুজ = পরিচিত ডিভাইস**, 🔴 **লাল = অচেনা (UNAUTHORIZED)** — এক নজরে বোঝা যায়।
-- **Whitelist ম্যানেজার:** নিজের ডিভাইসের MAC + নাম যোগ/মুছো করো (`whitelist.json`)। টেবিলের ডিভাইসে ডাবল-ক্লিক করলেই MAC কপি হবে।
-- **অটো-রিফ্রেশ (মনিটর):** চালু রাখলে প্রতি N সেকেন্ডে স্ক্যান হবে; নতুন অচেনা ডিভাইস এলেই উপরে লাল অ্যালার্ট ব্যানার + লগ প্যানেলে বার্তা।
+### 1. 📡 Devices — Who is on the network
+- Scan the network in one click (ARP scan; fast with scapy, otherwise ping sweep + ARP table).
+- For every device: **IP, MAC, vendor (manufacturer), hostname, first seen, how long it has been connected**.
+- 🟢 **Green = known device**, 🔴 **Red = unknown (UNAUTHORIZED)** — clear at a glance.
+- **Whitelist manager:** add/remove your own devices by MAC + name (`whitelist.json`). Double-click a device in the table to copy its MAC.
+- **Auto-refresh (monitor):** when enabled, scans every N seconds; when a new unknown device appears, a red alert banner shows at the top and a message goes to the log panel.
 
-### ২. 🌐 Traffic — কে কোন সাইট খুলছে (লাইভ ফিড)
-- লাইভ সারি দেখায়: `ডিভাইসের নাম → ডোমেইন → গন্তব্য IP → সময়`
-  - উদাহরণ: `Rahim's phone → youtube.com (142.250.x.x) at 13:22`
-- এই ফিড আসে **DNS লগার** থেকে (নিচে ৫ নম্বর দেখো)।
+### 2. 🌐 Traffic — Who is opening which site (live feed)
+- Live rows show: `Device name → Domain → Destination IP → Time`
+  - Example: `Rahim's phone → youtube.com (142.250.x.x) at 13:22`
+- This feed comes from the **DNS logger** (see #5 below).
 
-> ⚠️ **সৎ সীমা (Honest limits):** এই ট্যাবে **শুধু ডোমেইন নাম + গন্তব্য IP + সময়** দেখা যায়।
-> সম্পূর্ণ URL, কোনো পেজের ভেতরের লেখা, মেসেজ বা পাসওয়ার্ড দেখা যায় না —
-> HTTPS এনক্রিপ্টেড থাকে বলে সেটা দেখা সম্ভব নয়।
-> এই অ্যাপ **ARP spoofing / MITM (মাঝখানে বসে ট্রাফিক ধরা) করে না** — সেটা
-> এই প্রজেক্টের বাইরে এবং অনুপযুক্ত।
-> নিজের ডিভাইসের পুরো রিকোয়েস্ট দেখতে চাইলে ব্রাউজারের নিজের **Network ট্যাব**
-> ব্যবহার করো (F12 → Network) — সেটাই সঠিক আর নিরাপদ উপায়।
+> ⚠️ **Honest limits:** this tab shows **only domain name + destination IP + time**.
+> Full URLs, the text inside a page, messages, or passwords cannot be seen —
+> HTTPS is encrypted, so that is not possible.
+> This app does **not do ARP spoofing / MITM (sitting in the middle to capture traffic)** —
+> that is outside this project and inappropriate.
+> To see the full requests of your own device, use your browser's own **Network tab**
+> (F12 → Network) — that is the correct and safe way.
 
-### ৩. ⚡ Speed Test — নিজের ইন্টারনেটের গতি
-- `speedtest-cli` দিয়ে **ডাউনলোড / আপলোড / পিং** মাপে — তোমার নিজের কানেকশনের।
-- অন্য ডিভাইসের গতি এখান থেকে মাপা যায় না — সেটা রাউটারের কাজ।
+### 3. ⚡ Speed Test — Your own internet speed
+- Measures **download / upload / ping** with `speedtest-cli` — for your own connection.
+- Other devices' speed cannot be measured from here — that is the router's job.
 
-### ৪. 🐢 Speed Limit (QoS) — অন্যের স্পিড কমানো
-> ⚠️ **সত্যিটা আগে জানো:** ল্যাপটপের কোনো অ্যাপ **অন্য ডিভাইসের স্পিড কমাতে পারে না**।
-> স্পিড সীমা (QoS / Bandwidth Control) দিতে পারে **শুধু রাউটার**।
-> এই অ্যাপ তাই স্পিড কমানোর ভান করে না — বদলে তোমার রাউটারের ব্র্যান্ড
-> (TP-Link, D-Link, Netgear, Tenda, Asus, Xiaomi, Huawei) আর ডিভাইস বেছে
-> নিলে **ধাপে ধাপে QoS নির্দেশনা বানিয়ে দেয়**, যা রাউটারের সেটিংসে গিয়ে
-> নিজে করতে হবে।
+### 4. 🐢 Speed Limit (QoS) — Slowing down others
+> ⚠️ **Know the truth first:** no app on a laptop **can slow down another device**.
+> Only the **router** can set a speed limit (QoS / Bandwidth Control).
+> So this app does not pretend to limit speed — instead, pick your router brand
+> (TP-Link, D-Link, Netgear, Tenda, Asus, Xiaomi, Huawei) and device, and it
+> **generates step-by-step QoS instructions** for you to follow in the router's settings.
 
-- প্রতি-ডিভাইস ব্যবহারের তালিকাও আছে (কতক্ষণ ধরে কানেক্টেড)।
-- কোনো ডিভাইস কত ডাটা খাচ্ছে — ল্যাপটপ থেকে সরাসরি মাপা যায় না।
-  আসল ডাটা ব্যবহার দেখতে রাউটারের অ্যাডমিন পেজে **Traffic Statistics / Client List** দেখো।
-  তাই এই টুল কোনো ভুয়া "প্রতি-ডিভাইস স্পিড" দেখায় না।
+- There is also a per-device usage list (how long each device has been connected).
+- How much data a device is using cannot be measured directly from a laptop.
+  To see real data usage, check **Traffic Statistics / Client List** on the router's admin page.
+  That is why this tool shows no fake "per-device speed".
 
-### ৫. 🔍 DNS Log — কোন ডিভাইস কোন ডোমেইন খুলছে
-- `dns_log.py` একটি ছোট লোকাল DNS ফরওয়ার্ডার: এই কম্পিউটার DNS সার্ভার হিসেবে চলে।
-- কোনো ডিভাইস (ফোন/ল্যাপটপ) যদি তাদের DNS হিসেবে এই কম্পিউটারের IP ব্যবহার করে,
-  তাহলে তারা কোন ডোমেইন খুলছে তা লগ হয় (`dns_queries.log`) — Pi-hole-এর মতো পদ্ধতি।
-- **শুধু ডোমেইন নামই দেখা যায়**, HTTPS-এর ভেতরের কিছু দেখা যায় না।
+### 5. 🔍 DNS Log — Which device is opening which domain
+- `dns_log.py` is a small local DNS forwarder: this computer runs as a DNS server.
+- If a device (phone/laptop) uses this computer's IP as its DNS, the domains it
+  opens get logged (`dns_queries.log`) — the same approach as Pi-hole.
+- **Only domain names are visible**; nothing inside HTTPS can be seen.
 
-সেটআপ:
-1. এই কম্পিউটারের লোকাল IP জেনে নাও (অ্যাপের DNS ট্যাবে দেখাবে, যেমন `192.168.1.5`)।
-2. অ্যাপের DNS Log ট্যাবে লগার চালু করো (পোর্ট 53-তে সাধারণত sudo/অ্যাডমিন লাগে; না হলে 5353 ব্যবহার করো)।
-3. ফোনের WiFi সেটিংসে DNS বদলে এই IP বসাও — **শুধু নিজের বা পরিবারের সম্মতিসহ ডিভাইসে।**
-4. Traffic ট্যাবে লাইভ ফিড দেখো।
+Setup:
+1. Find this computer's local IP (the app's DNS tab shows it, e.g. `192.168.1.5`).
+2. Start the logger in the app's DNS Log tab (port 53 usually needs sudo/admin; otherwise use 5353).
+3. Change the DNS in the phone's WiFi settings to this IP — **only on your own devices, or devices whose owners agreed.**
+4. Watch the live feed in the Traffic tab.
 
-### ৬. 🔒 Captive Portal — "বৈধভাবে কানেক্টেড নন" নোটিস পেজ
-- `portal.py` (Flask) একটি নোটিস পেজ দেখায় — বাংলা + English:
+### 6. 🔒 Captive Portal — "You are not authorized" notice page
+- `portal.py` (Flask) shows a notice page — Bengali + English:
   > "আপনি বৈধভাবে কানেক্টেড নন — বৈধভাবে কানেক্ট করতে যোগাযোগ করুন"
   > "You are not authorized — please contact the network admin."
-- কেউ ফর্ম পূরণ করলে নাম ও নম্বর `requests.json`-এ জমা হয়; `/admin/requests`-এ দেখা যায়।
+- If someone fills in the form, their name and number are saved in `requests.json` and can be seen at `/admin/requests`.
 
 ```bash
-python3 portal.py     # তারপর http://127.0.0.1:5000 খুলো
+python3 portal.py     # then open http://127.0.0.1:5000
 ```
 
-> ⚠️ **সৎ সীমা:** এই পোর্টাল শুধু তখনই কাজ করবে যদি **তুমি নিজে হটস্পট বা রাউটারটি চালাও**
-> (যেমন OpenWrt রাউটার, বা ল্যাপটপ দিয়ে তৈরি হটস্পট) — রাউটারের সেটিংসে নতুন
-> ডিভাইসকে এই পেজে রিডাইরেক্ট করতে হয়।
-> **অচেনা কারো ফোনে সরাসরি মেসেজ বা নোটিফিকেশন পাঠানো যায় না** — ফোন অচেনা
-> মেসেজ শোনে না। ক্যাপটিভ পোর্টালই সঠিক উপায়।
+> ⚠️ **Honest limit:** this portal only works if **you run the hotspot or router yourself**
+> (e.g. an OpenWrt router, or a hotspot created from a laptop) — the router's settings
+> must redirect new devices to this page.
+> **You cannot send a message or notification directly to a stranger's phone** — phones
+> do not listen to unknown messages. A captive portal is the correct way.
 
 ---
 
-## 📁 ফাইল তালিকা | Project Structure
+## 📁 Project Structure
 
 ```
 wifi-scanner/
-├── app.py              # 🖥️ মূল ডেস্কটপ অ্যাপ (Tkinter GUI) — এটাই চালাবে
-├── run.bat             # 🪟 Windows: ডাবল-ক্লিক করে চালাও
-├── run.sh              # 🐧 Linux/Mac: ডাবল-ক্লিক করে চালাও
-├── scanner.py          # ⌨️ কমান্ড-লাইন স্ক্যানার (ARP স্ক্যান + whitelist + history)
-├── monitor.py          # 🔁 কমান্ড-লাইন মনিটর (নতুন/অচেনা ডিভাইসে ALERT, alerts.log)
-├── dns_log.py          # 🔍 লোকাল DNS ফরওয়ার্ডার/লগার (ডোমেইন লগ)
-├── portal.py           # 🔒 ক্যাপটিভ পোর্টাল নোটিস পেজ (Flask, বাংলা + English)
-├── whitelist.json      # ✅ পরিচিত ডিভাইসের তালিকা (MAC → নাম) — নিজেরটা বসাও
-├── requirements.txt    # 📦 লাইব্রেরি: scapy, flask, requests, speedtest-cli
-├── .gitignore          # 🙈 devices.json, alerts.log, requests.json GitHub-এ যাবে না
+├── app.py              # 🖥️ Main desktop app (Tkinter GUI) — run this
+├── run.bat             # 🪟 Windows: double-click to run
+├── run.sh              # 🐧 Linux/Mac: double-click to run
+├── scanner.py          # ⌨️ Command-line scanner (ARP scan + whitelist + history)
+├── monitor.py          # 🔁 Command-line monitor (ALERT on new/unknown devices, alerts.log)
+├── dns_log.py          # 🔍 Local DNS forwarder/logger (domain logging)
+├── portal.py           # 🔒 Captive portal notice page (Flask, Bengali + English)
+├── whitelist.json      # ✅ List of known devices (MAC → name) — put your own here
+├── requirements.txt    # 📦 Libraries: scapy, flask, requests, speedtest-cli
+├── .gitignore          # 🙈 devices.json, alerts.log, requests.json stay off GitHub
 ├── LICENSE             # MIT
-└── README.md           # এই ফাইল
+└── README.md           # This file
 ```
 
-কমান্ড-লাইনে স্ক্যানারের ব্যবহার:
+Using the scanner from the command line:
 
 ```bash
-python3 scanner.py                 # অটো-ডিটেক্ট করা নেটওয়ার্ক স্ক্যান
+python3 scanner.py                 # Scan the auto-detected network
 python3 scanner.py -n 192.168.1.0/24
-python3 scanner.py --json out.json # ফলাফল JSON-এ সংরক্ষণ
-python3 monitor.py -i 30           # প্রতি ৩০ সেকেন্ডে মনিটর
-python3 dns_log.py --port 5353     # DNS লগার (sudo ছাড়া টেস্ট)
+python3 scanner.py --json out.json # Save results to JSON
+python3 monitor.py -i 30           # Monitor every 30 seconds
+python3 dns_log.py --port 5353     # DNS logger (test without sudo)
 ```
 
 ---
 
-## 📸 স্ক্রিনশট | Screenshots
+## 📸 Screenshots
 
-> *(এখানে তোমার স্ক্রিনশট যোগ করো — অ্যাপ চালিয়ে স্ক্রিনশট নিয়ে `screenshots/` ফোল্ডারে রেখে নিচের মতো লিংক দাও)*
+> *(Add your screenshots here — run the app, take screenshots, put them in a `screenshots/` folder and link them like below)*
 >
-> `![Devices ট্যাব](screenshots/devices.png)`
-> `![Traffic ট্যাব](screenshots/traffic.png)`
+> `![Devices tab](screenshots/devices.png)`
+> `![Traffic tab](screenshots/traffic.png)`
 
 ---
 
-## ⚖️ আইনি ও নৈতিক নোট | Legal & Ethical Note
+## ⚖️ Legal & Ethical Note
 
-- **শুধুমাত্র নিজের নেটওয়ার্কে ব্যবহার করো** — নিজের বাসার WiFi, বা যেখানে তোমার
-  লিখিত/স্পষ্ট অনুমতি আছে।
-- অন্যের নেটওয়ার্ক স্ক্যান করা, অন্যের ডিভাইসের ট্রাফিক দেখার চেষ্টা করা, বা
-  কারো অনুমতি ছাড়া তার ডিভাইসে কিছু পাঠানো — **করবে না**। অনেক জায়গায় এটা
-  আইনগতভাবে সমস্যাজনক হতে পারে।
-- এই প্রজেক্ট শেখার জন্য বানানো — সাইবার সিকিউরিটি শেখার প্রথম ধাপ হলো
-  নিজের জিনিস সুরক্ষিত রাখা, অন্যেরটা ভাঙা নয়।
+- **Use it only on your own network** — your home WiFi, or where you have
+  clear written permission.
+- Do **not** scan someone else's network, try to see another device's traffic, or
+  send anything to someone's device without their permission. In many places,
+  that can be a legal problem.
+- This project was built for learning — the first step in learning cyber
+  security is protecting your own things, not breaking someone else's.
 
 ---
 
-## 🛠️ শেখার পয়েন্ট | What you'll learn
+## 🛠️ What You'll Learn
 
-- ARP কী, MAC ঠিকানা কী, OUI থেকে ভেন্ডর কীভাবে বোঝা যায়
-- scapy দিয়ে প্যাকেট পাঠানো, না পারলে ping + ARP টেবিল দিয়ে কাজ চালানো
-- থ্রেডিং: GUI জমে না যাওয়া (ব্যাকগ্রাউন্ডে স্ক্যান, কিউ দিয়ে ফলাফল)
-- DNS কীভাবে কাজ করে (প্রশ্ন → ফরওয়ার্ড → উত্তর), Pi-hole-ধরনের লগিং
-- Flask দিয়ে ছোট ওয়েব পেজ, Tkinter দিয়ে ডেস্কটপ অ্যাপ
-- সবচেয়ে বড় শিক্ষা: **একটি টুল কী পারে আর কী পারে না — সৎভাবে বলা**
+- What ARP is, what a MAC address is, how to tell the vendor from the OUI
+- Sending packets with scapy, and falling back to ping + ARP table when needed
+- Threading: keeping the GUI responsive (scan in the background, results via a queue)
+- How DNS works (query → forward → answer), Pi-hole-style logging
+- Small web pages with Flask, desktop apps with Tkinter
+- The biggest lesson: **stating honestly what a tool can and cannot do**
 
 ---
 
 ## 📄 License
 
-MIT License — দেখো [LICENSE](LICENSE) ফাইল।
+MIT License — see the [LICENSE](LICENSE) file.
