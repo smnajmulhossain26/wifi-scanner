@@ -82,9 +82,8 @@ Setup:
 4. Watch the live feed in the Traffic tab.
 
 ### 6. 🔒 Captive Portal — "You are not authorized" notice page
-- `portal.py` (Flask) shows a notice page — Bengali + English:
-  > "আপনি বৈধভাবে কানেক্টেড নন — বৈধভাবে কানেক্ট করতে যোগাযোগ করুন"
-  > "You are not authorized — please contact the network admin."
+- `portal.py` (Flask) shows a notice page:
+  > "You are not authorized — please contact the network admin to connect properly."
 - If someone fills in the form, their name and number are saved in `requests.json` and can be seen at `/admin/requests`.
 
 ```bash
@@ -109,7 +108,7 @@ wifi-scanner/
 ├── scanner.py          # ⌨️ Command-line scanner (ARP scan + whitelist + history)
 ├── monitor.py          # 🔁 Command-line monitor (ALERT on new/unknown devices, alerts.log)
 ├── dns_log.py          # 🔍 Local DNS forwarder/logger (domain logging)
-├── portal.py           # 🔒 Captive portal notice page (Flask, Bengali + English)
+├── portal.py           # 🔒 Captive portal notice page (Flask)
 ├── whitelist.json      # ✅ List of known devices (MAC → name) — put your own here
 ├── requirements.txt    # 📦 Libraries: scapy, flask, requests, speedtest-cli
 ├── .gitignore          # 🙈 devices.json, alerts.log, requests.json stay off GitHub
